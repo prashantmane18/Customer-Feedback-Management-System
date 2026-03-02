@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<style>
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #1cc88a, #4e73df);
+    }
+
+    .register-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        width: 380px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #1cc88a;
+        outline: none;
+        box-shadow: 0 0 8px rgba(28, 200, 138, 0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background-color: #1cc88a;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #17a673;
+        transform: translateY(-2px);
+    }
+
+    a {
+        display: block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #4e73df;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        color: #2e59d9;
+    }
+
+</style>
+
+</head>
+<body>
+
+    <div class="register-container">
+        <h2>Create Account</h2>
+
+        <form th:action="@{/save}" th:object="${user}" method="post">
+
+            <input type="text" placeholder="Username" th:field="*{username}" required>
+
+            <input type="email" placeholder="Email" th:field="*{email}" required>
+
+            <input type="password" placeholder="Password" th:field="*{password}" required>
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+
+        <a href="/login">Already have an account? Log In</a>
+
+    </div>
+
+</body>
+</html>
